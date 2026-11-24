@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.title {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 40px;
+}
