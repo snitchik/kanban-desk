@@ -1,0 +1,21 @@
+.param {
+  display: flex;
+  gap: 16px;
+}
+
+.param:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.paramTitle {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.paramValue {
+  color: rgba(255, 255, 255, 0.87);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0;
+}
