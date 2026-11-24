@@ -1,0 +1,118 @@
+.textField {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.textField_layout_inside {
+  position: relative;
+}
+
+.textField_layout_left {
+  display: flex;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.leftIcon {
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  width: 24px;
+}
+
+.leftIcon > svg {
+  width: 24px;
+}
+
+.label {
+  order: 1;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.textField_layout_inside .label {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 8.5px;
+  bottom: 8.5px;
+  overflow: hidden;
+  cursor: text;
+  pointer-events: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.textField_layout_inside .label_leftIcon {
+  left: 64px;
+}
+
+.input {
+  display: block;
+  order: 2;
+  width: 100%;
+  border: none;
+  color: rgba(255, 255, 255, 0.87);
+  outline: none;
+}
+
+.input_variant_filled {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.input_variant_outlined {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-color: transparent;
+}
+
+.input_variant_filled:hover,
+.input_variant_filled:focus,
+.input_variant_outlined:hover,
+.input_variant_outlined:focus {
+  border-color: #0184cf;
+}
+
+.input_variant_filled:focus {
+  box-shadow: 0 0 0 4px rgba(1, 132, 207, 0.5);
+}
+
+.input_size_m {
+  height: 40px;
+  padding: 8px 20px;
+}
+
+.input_size_s {
+  height: 22px;
+  padding: 0 6px;
+}
+
+.input_shape_circle {
+  border-radius: 20px;
+}
+
+.input_shape_round {
+  border-radius: 4px;
+}
+
+.input_leftIcon {
+  padding-left: 64px;
+}
+
+.textField_layout_inside .input::placeholder {
+  position: relative;
+  visibility: hidden;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 12px;
+}
+
+.input:focus::placeholder {
+  visibility: visible;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.textField_layout_inside .input:not(:placeholder-shown) ~ .label,
+.textField_layout_inside .input:focus ~ .label {
+  visibility: hidden;
+}
