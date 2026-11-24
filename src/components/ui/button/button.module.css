@@ -1,0 +1,88 @@
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  gap: 5px;
+}
+
+.button_variant_flatAccent {
+  color: rgba(255, 255, 255, 0.8);
+  background-color: transparent;
+}
+
+.button_variant_flatAccent:hover {
+  color: #0184cf;
+}
+
+.button_variant_flatDanger {
+  color: rgba(255, 255, 255, 0.6);
+  background-color: transparent;
+}
+
+.button_variant_flatDanger:hover {
+  color: rgba(252, 54, 57, 0.9);
+}
+
+.button_variant_filledAccent {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #0184cf;
+}
+
+.button_variant_filledNeutral {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.button_variant_filledAccent:hover,
+.button_variant_filledNeutral:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+.button_shape_round {
+  border-radius: 8px;
+}
+.button_shape_circle {
+  border-radius: 30px;
+}
+
+.button_size_s {
+  padding: 4px 16px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.button_size_s.button_notVisible {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.button_size_s > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.button_size_m {
+  padding: 8px 24px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.button_size_m > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.button_size_m.button_notVisible {
+  padding-left: 8px;
+  padding-right: 8px;
+}
