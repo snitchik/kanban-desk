@@ -1,0 +1,57 @@
+.task {
+  position: relative;
+  border-radius: 4px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.task:hover {
+  box-shadow: 0 0 0 1px #0184cf;
+}
+
+.task:focus {
+  box-shadow: 0 0 0 1px #0184cf;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.params {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.task_editable .params {
+  margin-bottom: 8px;
+}
+
+.controls {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  gap: 12px;
+  visibility: hidden;
+}
+
+.task:hover .controls {
+  visibility: visible;
+}
+
+.task_editable:hover .controls {
+  visibility: hidden;
+}
+
+.confirmControls {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
