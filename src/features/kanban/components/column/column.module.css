@@ -1,0 +1,35 @@
+.column {
+  border-radius: 4px;
+  padding: 32px 16px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.title {
+  display: flex;
+  column-gap: 8px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: 0em;
+  margin-top: 0;
+  margin-bottom: 0;
+  fill: currentColor;
+}
+
+.tasks {
+  padding-left: 0;
+}
+
+.tasksItem {
+  list-style: none;
+}
+
+.tasksItem:not(:last-child) {
+  margin-bottom: 16px;
+}
