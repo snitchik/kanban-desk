@@ -2,7 +2,7 @@ import cl from './task-card.module.css';
 import { ComponentPropsWithoutRef, type ReactElement } from 'react';
 import clsx from 'clsx';
 import { formatDate } from '@/utils/formatDate';
-import { Task } from '../../model/task.types';
+import { Task } from '../../types/task.types';
 import { TaskParam } from '../task-param/task-param';
 import { DeleteTask } from '../delete-task/delete-task';
 import { EditTask } from '../edit-task/edit-task';

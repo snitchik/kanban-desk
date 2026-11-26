@@ -1,5 +1,5 @@
 import cl from './kanban.module.css';
-import { Task } from '../../model/task.types';
+import { Task } from '../../types/task.types';
 import { Column } from '../column/column';
 import HappyIcon from '@icons/happy-alt.svg?react';
 import SmileIcon from '@icons/smile.svg?react';
@@ -7,6 +7,7 @@ import UpsideDownIcon from '@icons/upside-down.svg?react';
 import GhostIcon from '@icons/ghost.svg?react';
 import { AddTask } from '../add-task/add-task';
 import clsx from 'clsx';
+
 
 type KanbanBoardProps = {
   tasks: Task[];

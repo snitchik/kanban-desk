@@ -1,6 +1,6 @@
 import cl from './column.module.css';
 import { ComponentPropsWithoutRef, ReactNode } from "react";
-import { Task } from "../../model/task.types";
+import { Task } from "../../types/task.types";
 import { TaskCard } from "../task-card/task-card";
 import clsx from 'clsx';
 
