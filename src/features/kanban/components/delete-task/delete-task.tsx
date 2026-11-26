@@ -1,12 +1,26 @@
 import TrashIcon from '@icons/trash.svg?react';
 import { Button } from '@/components/ui/button';
+import { TaskId } from '../../types/task.types';
+import { useDeleteTask } from '../../api/delete-task';
 
-export function DeleteTask() {
+type DeleteTaskProps = {
+  id: TaskId;
+}
+
+export function DeleteTask({ id }: DeleteTaskProps) {
+  const { mutate: deleteTask, isLoading } = useDeleteTask();
+
+  const handleDelete = () => {
+    deleteTask(id);
+  }
+
   return (
     <Button
       startIcon={<TrashIcon />}
       textVisible={false}
       variant='flatDanger'
+      onClick={handleDelete}
+      disabled={isLoading}
     >
       Удалить задачу
     </Button>

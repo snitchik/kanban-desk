@@ -37,7 +37,7 @@ export function TaskCard({ className, data, isEdit = false }: TaskCardProps): Re
 
       <ul className={cl.controls}>
         <li><EditTask /></li>
-        <li><DeleteTask /></li>
+        <li><DeleteTask id={data.id} /></li>
       </ul>
 
       {isEdit && (
