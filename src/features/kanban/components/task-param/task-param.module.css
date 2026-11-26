@@ -19,3 +19,7 @@
   margin-top: 0;
   margin-bottom: 0;
 }
+
+.paramValue_danger {
+  color: rgba(252, 54, 57, 0.6);
+}

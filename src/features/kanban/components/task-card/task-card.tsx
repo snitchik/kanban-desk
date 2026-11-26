@@ -16,13 +16,22 @@ type TaskCardProps = {
 } & ComponentPropsWithoutRef<'li'>;
 
 export function TaskCard({ className, data, isEdit = false }: TaskCardProps): ReactElement<TaskCardProps> {
-  const taskClasses = clsx(cl.task, className, { [cl.task_editable]: isEdit });
+  const isExpired = (Date.now() > data.endDay) && data.type !== 'done';
+  const taskClasses = clsx(cl.task, className, {
+    [cl.task_editable]: isEdit,
+    [cl.task_expired]: isExpired,
+  });
 
   return (
     <li className={taskClasses}>
       <ul className={cl.params}>
         <TaskParam title={'Начало:'} value={formatDate(data.startDay)} isEdit={isEdit} />
-        <TaskParam title={'Окончание:'} value={formatDate(data.endDay)} isEdit={isEdit} />
+        <TaskParam
+          title={'Окончание:'}
+          value={formatDate(data.endDay)}
+          isEdit={isEdit}
+          variant={isExpired ? 'danger' : 'default'}
+        />
         <TaskParam title={'Описание:'} value={data.text} isEdit={isEdit} />
       </ul>
 
