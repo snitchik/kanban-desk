@@ -16,7 +16,7 @@ type TaskCardProps = {
 } & ComponentPropsWithoutRef<'li'>;
 
 export function TaskCard({ className, data, isEdit = false }: TaskCardProps): ReactElement<TaskCardProps> {
-  const taskClasses = clsx(cl.task, cl.task_editable, className);
+  const taskClasses = clsx(cl.task, className, { [cl.task_editable]: isEdit });
 
   return (
     <li className={taskClasses}>

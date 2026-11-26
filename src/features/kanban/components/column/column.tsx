@@ -25,7 +25,7 @@ export function Column({ title, list, titleIcon, headerActions, className = '' }
 
       <ul className={cl.tasks}>
         {list.map((task) => {
-          return (<TaskCard className={cl.tasksItem} data={task} isEdit />)
+          return (<TaskCard className={cl.tasksItem} data={task} />)
         })}
       </ul>
     </li>
