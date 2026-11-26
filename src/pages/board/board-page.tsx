@@ -10,39 +10,11 @@ import bgWebpFull from '@/assets/img/bg.jpg?as=webp';
 import bgAvif1280 from '@/assets/img/bg.jpg?as=avif-1280';
 import bgAvif1920 from '@/assets/img/bg.jpg?as=avif-1920';
 import bgAvifFull from '@/assets/img/bg.jpg?as=avif';
-
-const tasks = [
-  {
-    "id": 1,
-    "type": "done",
-    "startDay": 1700000000000,
-    "endDay": 1703740800000,
-    "text": "Завершить рефакторинг старого кода."
-  },
-  {
-    "id": 2,
-    "type": "todo",
-    "startDay": 1767206400000,
-    "endDay": 1767292800000,
-    "text": "Разработать план по внедрению новой функциональности."
-  },
-  {
-    "id": 3,
-    "type": "in_progress",
-    "startDay": 1767292800000,
-    "endDay": 1767379200000,
-    "text": "Написать документацию для команды разработчиков."
-  },
-  {
-    "id": 4,
-    "type": "review",
-    "startDay": 1767379200000,
-    "endDay": 1767465600000,
-    "text": "Провести код-ревью нового модуля."
-  }
-];
+import { useTasks } from '@/features/kanban/api/get-tasks';
 
 export function BoardPage() {
+  const {data: tasks} = useTasks();
+
   return (
     <div className={cl.boardPage}>
       <picture className={cl.bgWrapper}>
@@ -67,7 +39,7 @@ export function BoardPage() {
 
       <Header />
       <main>
-        <Kanban className={cl.kanban} tasks={tasks} />
+        <Kanban className={cl.kanban} tasks={tasks ?? []} />
       </main>
     </div>
   );
