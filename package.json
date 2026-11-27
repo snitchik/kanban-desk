@@ -29,8 +29,10 @@
   "dependencies": {
     "@tanstack/react-query": "4.35.3",
     "clsx": "2.0.0",
+    "dayjs": "1.11.10",
     "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "react-dom": "18.2.0",
+    "react-hook-form": "7.46.1"
   },
   "devDependencies": {
     "@svgr/webpack": "8.1.0",
