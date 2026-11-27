@@ -1,8 +1,8 @@
-import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react';
+import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId } from 'react';
 import clsx from 'clsx';
 import cl from './text-field.module.css';
 
-type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
+type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | 'date';
 type Size = 'm' | 's';
 type Shape = 'round' | 'circle';
 type LabelPosition = 'left' | 'inside';
@@ -27,7 +27,7 @@ type TextFieldProps = {
   htmlSize?: number;
 } & Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'size'>;
 
-export function TextField({
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(({
   label,
   labelPosition = 'inside',
   type = 'text',
@@ -39,7 +39,9 @@ export function TextField({
   className,
   placeholder = '',
   ...inputProps
-}: TextFieldProps) {
+},
+ref
+) => {
   const id = useId();
   const hasLeftIcon = Boolean(leftIcon);
 
@@ -55,6 +57,7 @@ export function TextField({
 
       <input
         {...inputProps}
+        ref={ref}
         id={id}
         type={type}
         size={htmlSize}
@@ -77,4 +80,5 @@ export function TextField({
       </label>
     </div>
   );
-}
+});
+
