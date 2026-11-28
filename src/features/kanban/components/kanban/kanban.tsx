@@ -40,6 +40,7 @@ export function Kanban({ tasks, className = '' }: KanbanBoardProps) {
     <ul className={clsx(cl.columns, className)}>
       {COLUMN_CONFIG.map(({id, title, icon, headerActions}) => (
         <Column
+          key={id}
           className={cl.column}
           title={title}
           titleIcon={icon}
