@@ -16,12 +16,12 @@ const FORMAT_MAP: Record<DateFormatPreset, string> = {
 };
 
 export const dateService = {
-  fromUnixSeconds(seconds: number): number {
-    return dayjs.unix(seconds).valueOf();
+  fromUnix(timestamp: number, isMs: boolean = true): number {
+    return isMs ? dayjs(timestamp).valueOf() : dayjs.unix(timestamp).valueOf();
   },
 
-  toUnixSeconds(date: DateInput): number {
-    return dayjs(date).unix();
+  toUnix(date: DateInput, isMs: boolean = true): number {
+    return isMs ? dayjs(date).valueOf() : dayjs(date).unix();
   },
 
   now(): number {
