@@ -11,6 +11,7 @@ import CrossIcon from '@icons/cross.svg?react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { TextField } from '@/components/ui/text-field';
 import { dateService } from '@/utils/date';
+import { useUpdateTask } from '../../api/update-task';
 
 type FormValues = {
   startDay: string;
@@ -23,6 +24,7 @@ type TaskCardProps = {
 } & ComponentPropsWithoutRef<'li'>;
 
 export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskCardProps> {
+  const { mutate: updateTask, isLoading } = useUpdateTask();
   const { register, handleSubmit } = useForm<FormValues>({defaultValues: {
     startDay: dateService.format(data.startDay, 'isoDay'),
     endDay: dateService.format(data.endDay, 'isoDay'),
@@ -30,7 +32,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
   }});
   const [isEdit, setIsEdit] = useState(false);
 
-  const isExpired = (Date.now() > data.endDay) && data.type !== 'done';
+  const isExpired = (dateService.isBefore(data.endDay, Date.now())) && data.type !== 'done';
   const taskClasses = clsx(cl.task, className, {
     [cl.task_editable]: isEdit,
     [cl.task_expired]: isExpired,
@@ -39,8 +41,8 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
   const handleEditClick = () => setIsEdit(true);
   const handleCancelEdit = () => setIsEdit(false);
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<FormValues> = (payload) => {
+    updateTask({ id: data.id, ...payload })
     setIsEdit(false);
   }
 
@@ -62,6 +64,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
               variant='outlined'
               type='date'
               {...register('startDay')}
+              disabled={isLoading}
             />
             <TextField
               label={'Окончание:'}
@@ -70,6 +73,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
               labelPosition='left'
               variant='outlined'
               type='date'
+              disabled={isLoading}
               {...register('endDay')}
             />
             <TextField
