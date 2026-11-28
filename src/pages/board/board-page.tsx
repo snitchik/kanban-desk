@@ -33,7 +33,7 @@ export function BoardPage() {
           src={bgFallback}
           alt=""
           aria-hidden="true"
-          fetchPriority="high"
+          fetchpriority="high"
         />
       </picture>
 
