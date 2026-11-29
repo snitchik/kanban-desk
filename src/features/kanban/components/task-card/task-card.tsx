@@ -1,7 +1,7 @@
 import cl from './task-card.module.css';
 import { ComponentPropsWithoutRef, useState, type ReactElement } from 'react';
 import clsx from 'clsx';
-import { Task } from '../../types/task.types';
+import { DraftTask, Task } from '../../types/task.types';
 import { TaskParam } from '../task-param/task-param';
 import { DeleteTask } from '../delete-task/delete-task';
 import { EnableTaskEditing } from '../enable-task-editing/enable-task-editing';
@@ -12,19 +12,37 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { TextField } from '@/components/ui/text-field';
 import { dateService } from '@/utils/date';
 import { useUpdateTask } from '../../api/update-task';
+import { useCreateTask } from '../../api/create-task';
 
 type FormValues = {
   startDay: string;
   endDay: string;
   text:  string;
+  type?: string;
 }
 
-type TaskCardProps = {
-  data: Task;
-} & ComponentPropsWithoutRef<'li'>;
+type DraftTaskProps = {
+  data: DraftTask;
+  isDraft: true;
+}
 
-export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskCardProps> {
-  const { mutate: updateTask, isLoading } = useUpdateTask();
+type RegularTaskProps = {
+  data: Task;
+  isDraft: false;
+};
+
+type TaskCardProps = {
+  onConfirm?: () => void;
+} & (DraftTaskProps | RegularTaskProps) & ComponentPropsWithoutRef<'li'>;
+
+export function TaskCard({
+  className,
+  data,
+  isDraft,
+  onConfirm,
+}: TaskCardProps): ReactElement<TaskCardProps> {
+  const { mutate: updateTask, isLoading: isUpdateLoading } = useUpdateTask();
+  const { mutate: createTask, isLoading: isCreateLoading } = useCreateTask();
   const { register, handleSubmit } = useForm<FormValues>({defaultValues: {
     startDay: dateService.format(data.startDay, 'isoDay'),
     endDay: dateService.format(data.endDay, 'isoDay'),
@@ -34,7 +52,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
 
   const isExpired = (dateService.isBefore(data.endDay, Date.now())) && data.type !== 'done';
   const taskClasses = clsx(cl.task, className, {
-    [cl.task_editable]: isEdit,
+    [cl.task_editable]: isEdit || isDraft,
     [cl.task_expired]: isExpired,
   });
 
@@ -42,7 +60,9 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
   const handleCancelEdit = () => setIsEdit(false);
 
   const onSubmit: SubmitHandler<FormValues> = (payload) => {
-    updateTask({ id: data.id, ...payload })
+    if (!isDraft) updateTask({ id: data.id, ...payload });
+    else createTask({ type: data.type, ...payload });
+    if (onConfirm) onConfirm();
     setIsEdit(false);
   }
 
@@ -50,10 +70,10 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
     <li className={taskClasses}>
       <ul className={cl.controls}>
         <li><EnableTaskEditing onClick={handleEditClick} /></li>
-        <li><DeleteTask id={data.id} /></li>
+        {!isDraft && <li><DeleteTask id={data.id} /></li>}
       </ul>
 
-      {isEdit ? (
+      {isEdit || isDraft ? (
         <form aria-disabled={!isEdit} onSubmit={handleSubmit(onSubmit)}>
           <ul className={cl.params}>
             <TextField
@@ -64,7 +84,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
               variant='outlined'
               type='date'
               {...register('startDay')}
-              disabled={isLoading}
+              disabled={isUpdateLoading}
             />
             <TextField
               label={'Окончание:'}
@@ -73,7 +93,7 @@ export function TaskCard({ className, data }: TaskCardProps): ReactElement<TaskC
               labelPosition='left'
               variant='outlined'
               type='date'
-              disabled={isLoading}
+              disabled={isUpdateLoading}
               {...register('endDay')}
             />
             <TextField

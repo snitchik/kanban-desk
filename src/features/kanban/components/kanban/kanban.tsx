@@ -5,7 +5,6 @@ import HappyIcon from '@icons/happy-alt.svg?react';
 import SmileIcon from '@icons/smile.svg?react';
 import UpsideDownIcon from '@icons/upside-down.svg?react';
 import GhostIcon from '@icons/ghost.svg?react';
-import { AddTask } from '../add-task/add-task';
 import clsx from 'clsx';
 import { ReactNode, useMemo } from 'react';
 import { groupTasksByStatus } from '../../utils/group-tasks-by-status';
@@ -15,11 +14,11 @@ type Column = {
   id: Task['type'];
   title: string;
   icon: ReactNode;
-  headerActions?: ReactNode;
+  canAddTask?: boolean;
 }
 
 const COLUMN_CONFIG: Column[] = [
-  {id: 'todo', title: 'To Do', icon: <HappyIcon />, headerActions: <AddTask /> },
+  {id: 'todo', title: 'To Do', icon: <HappyIcon />, canAddTask: true },
   {id: 'in_progress', title: 'In Progress', icon: <SmileIcon /> },
   {id: 'review', title: 'Review', icon: <UpsideDownIcon /> },
   {id: 'done', title: 'Done', icon: <GhostIcon /> },
@@ -38,14 +37,14 @@ export function Kanban({ tasks, className = '' }: KanbanBoardProps) {
 
   return (
     <ul className={clsx(cl.columns, className)}>
-      {COLUMN_CONFIG.map(({id, title, icon, headerActions}) => (
+      {COLUMN_CONFIG.map(({id, title, icon, canAddTask}) => (
         <Column
           key={id}
           className={cl.column}
           title={title}
           titleIcon={icon}
           list={taskByStatus[id]}
-          headerActions={headerActions}
+          canAddTask={canAddTask}
         />
       ))}
     </ul>

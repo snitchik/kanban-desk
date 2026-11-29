@@ -12,6 +12,7 @@ export type Task = {
 
 export type GroupedTasks = Record<Task['type'], Task[]>;
 export type SortableField = keyof Omit<Task, 'id' | 'type' | 'text'>;
+export type DraftTask = Omit<Task, 'id'>;
 
 export type CreateTask = Omit<Task, 'id'>;
 export type UpdateTask = Partial<Task> & Pick<Task, 'id'>;
