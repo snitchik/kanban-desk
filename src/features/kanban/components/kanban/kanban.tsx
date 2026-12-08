@@ -10,6 +10,8 @@ import { ReactNode, useMemo } from 'react';
 import { groupTasksByStatus } from '../../utils/group-tasks-by-status';
 import { sortGroupedTasksByField } from '../../utils/sort-tasks';
 import { TaskCard } from '../task-card/task-card';
+import { useUpdateTask } from '../../api/update-task';
+import { KanbanDndProvider } from './kanban-dnd-provider';
 
 type Column = {
   id: Task['type'];
@@ -31,26 +33,30 @@ type KanbanBoardProps = {
 };
 
 export function Kanban({ tasks, className = '' }: KanbanBoardProps) {
+  const { mutate: updateTask } = useUpdateTask();
   const taskByStatus = useMemo(() => sortGroupedTasksByField(
     groupTasksByStatus(tasks),
     { field: 'startDay' }
   ), [tasks]);
 
   return (
-    <ul className={clsx(cl.columns, className)}>
-      {COLUMN_CONFIG.map(({id, title, icon, canAddTask}) => (
-        <Column
-          key={id}
-          className={cl.column}
-          title={title}
-          titleIcon={icon}
-          canAddTask={canAddTask}
-        >
-          {taskByStatus[id].map((task) => (
-            <TaskCard key={task.id} data={task} />
-          ))}
-        </Column>
-      ))}
-    </ul>
+    <KanbanDndProvider onTaskMove={updateTask}>
+      <ul className={clsx(cl.columns, className)}>
+        {COLUMN_CONFIG.map(({id, title, icon, canAddTask}) => (
+          <Column
+            key={id}
+            id={id}
+            className={cl.column}
+            title={title}
+            titleIcon={icon}
+            canAddTask={canAddTask}
+          >
+            {taskByStatus[id].map((task) => (
+              <TaskCard key={task.id} data={task} />
+            ))}
+          </Column>
+        ))}
+      </ul>
+    </KanbanDndProvider>
   );
 }

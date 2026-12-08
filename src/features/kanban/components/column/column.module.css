@@ -4,6 +4,10 @@
   background-color: rgba(0, 0, 0, 0.7);
 }
 
+.column.droppable {
+  box-shadow: inset 0 0 0 1px #0184cf;
+}
+
 .header {
   display: flex;
   align-items: center;

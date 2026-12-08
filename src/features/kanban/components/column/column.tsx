@@ -2,6 +2,7 @@ import cl from './column.module.css';
 import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
 import clsx from 'clsx';
 import { Button } from '@/components/ui/button';
+import { useColumnDroppable } from './use-column-droppable';
 import { DraftTaskCard } from '../draft-task/draft-task';
 
 const draftTask = {
@@ -12,22 +13,25 @@ const draftTask = {
 }
 
 export type ColumnProps = {
+  id: string;
   title: ReactNode;
   titleIcon?: ReactNode;
   canAddTask?: boolean;
 } & ComponentPropsWithoutRef<'li'>;
 
 export function Column({
+  id,
   title,
   titleIcon,
   canAddTask = false,
   className = '',
   children
 }: ColumnProps) {
+  const { setNodeRef, rootClasses } = useColumnDroppable({ id });
   const [isDraftVisible, setIsDraftVisible] = useState<boolean>(false);
 
   return (
-    <li className={clsx(cl.column, className)}>
+    <li ref={setNodeRef} className={clsx(cl.column, rootClasses, className)}>
       <div className={cl.header}>
         <h3 className={cl.title}>
           {titleIcon}

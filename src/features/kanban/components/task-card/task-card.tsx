@@ -8,18 +8,30 @@ import { EnableTaskEditing } from '../enable-task-editing/enable-task-editing';
 import { dateService } from '@/utils/date';
 import { useUpdateTask } from '../../api/update-task';
 import { TaskForm } from '../task-form/task-form';
+import { useDraggableTask } from './use-draggable-task';
 
 type TaskCardProps = {
   data: Task;
+  isOverlay?: boolean;
   className?: string;
 };
 
 export function TaskCard({
   data,
+  isOverlay = false,
   className,
 }: TaskCardProps) {
+  const Component = isOverlay ? 'div' : 'li';
   const [isEdit, setIsEdit] = useState(false);
   const { mutate: updateTask, isLoading } = useUpdateTask();
+
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggableTask({
+    data: data,
+    isEdit,
+    isOverlay,
+  });
+
+  const dndProps = isOverlay ? {} : {ref: setNodeRef, ...attributes, ...listeners};
 
   if (isEdit) {
     return (
@@ -38,9 +50,11 @@ export function TaskCard({
   const isExpired = dateService.isBefore(data.endDay, Date.now()) && data.type !== 'done';
 
   return (
-    <li
+    <Component
+      {...dndProps}
       className={clsx(cl.task, className, {
         [cl.expired]: isExpired,
+        [cl.overlay]: isDragging && !isOverlay,
       })}
     >
       <ul className={cl.controls}>
@@ -60,6 +74,6 @@ export function TaskCard({
         />
         <TaskParam title="Описание:" value={data.text} />
       </ul>
-    </li>
+    </Component>
   );
 }
