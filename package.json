@@ -27,6 +27,7 @@
     "not op_mini all"
   ],
   "dependencies": {
+    "@dnd-kit/core": "^6.0.8",
     "@tanstack/react-query": "4.35.3",
     "clsx": "2.0.0",
     "dayjs": "1.11.10",
