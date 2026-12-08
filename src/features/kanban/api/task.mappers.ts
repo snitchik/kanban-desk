@@ -10,9 +10,12 @@ export const mapToTask = (data: TaskDTO): Task => {
 };
 
 export const mapToUpdateTaskDTO = (data: UpdateTask): UpdateTaskDTO => {
-  return {
-    ...data,
-    startDay: data.startDay ? dateService.toUnix(data.startDay) : undefined,
-    endDay: data.endDay ? dateService.toUnix(data.endDay) : undefined,
-  };
+  const dto: UpdateTaskDTO = { id: data.id };
+
+  if (data.startDay !== undefined) dto.startDay = dateService.toUnix(data.startDay);
+  if (data.endDay !== undefined) dto.endDay = dateService.toUnix(data.endDay);
+  if (data.text !== undefined) dto.text = data.text;
+  if (data.type !== undefined) dto.type = data.type;
+
+  return dto;
 };
