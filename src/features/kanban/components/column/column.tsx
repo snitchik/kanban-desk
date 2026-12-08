@@ -1,10 +1,8 @@
 import cl from './column.module.css';
 import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
-import { Task } from "../../types/task.types";
-import { TaskCard } from "../task-card/task-card";
 import clsx from 'clsx';
-import { AddTask } from '../add-task/add-task';
 import { Button } from '@/components/ui/button';
+import { DraftTaskCard } from '../draft-task/draft-task';
 
 const draftTask = {
   type: 'todo',
@@ -13,14 +11,19 @@ const draftTask = {
   endDay: '',
 }
 
-type ColumnProps = {
+export type ColumnProps = {
   title: ReactNode;
-  list: Task[];
   titleIcon?: ReactNode;
   canAddTask?: boolean;
 } & ComponentPropsWithoutRef<'li'>;
 
-export function Column({ title, list, titleIcon, canAddTask = false, className = '' }: ColumnProps) {
+export function Column({
+  title,
+  titleIcon,
+  canAddTask = false,
+  className = '',
+  children
+}: ColumnProps) {
   const [isDraftVisible, setIsDraftVisible] = useState<boolean>(false);
 
   return (
@@ -43,17 +46,14 @@ export function Column({ title, list, titleIcon, canAddTask = false, className =
 
       <ul className={cl.tasks}>
         {isDraftVisible && (
-          <TaskCard
+          <DraftTaskCard
             className={cl.tasksItem}
             data={draftTask}
-            isDraft
             onConfirm={() => setIsDraftVisible(false)}
           />
         )}
-        {list.map((task) => {
-          return (<TaskCard key={task.id} className={cl.tasksItem} data={task} isDraft={false} />)
-        })}
+        {children}
       </ul>
     </li>
   );
-}
+};

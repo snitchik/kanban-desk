@@ -23,13 +23,8 @@
 }
 
 .tasks {
+  display: grid;
+  row-gap: 16px;
   padding-left: 0;
-}
-
-.tasksItem {
   list-style: none;
-}
-
-.tasksItem:not(:last-child) {
-  margin-bottom: 16px;
 }

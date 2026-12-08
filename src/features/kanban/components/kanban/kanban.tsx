@@ -9,6 +9,7 @@ import clsx from 'clsx';
 import { ReactNode, useMemo } from 'react';
 import { groupTasksByStatus } from '../../utils/group-tasks-by-status';
 import { sortGroupedTasksByField } from '../../utils/sort-tasks';
+import { TaskCard } from '../task-card/task-card';
 
 type Column = {
   id: Task['type'];
@@ -43,9 +44,12 @@ export function Kanban({ tasks, className = '' }: KanbanBoardProps) {
           className={cl.column}
           title={title}
           titleIcon={icon}
-          list={taskByStatus[id]}
           canAddTask={canAddTask}
-        />
+        >
+          {taskByStatus[id].map((task) => (
+            <TaskCard key={task.id} data={task} />
+          ))}
+        </Column>
       ))}
     </ul>
   );

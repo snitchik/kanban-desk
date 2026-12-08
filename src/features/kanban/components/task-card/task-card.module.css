@@ -2,7 +2,8 @@
   position: relative;
   border-radius: 4px;
   padding: 16px;
-  background: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
+  list-style: none;
 }
 
 .task:hover {
@@ -11,11 +12,10 @@
 
 .task:focus {
   box-shadow: 0 0 0 1px #0184cf;
-  background-color: rgba(255, 255, 255, 0.07);
 }
 
-.task_expired {
-  box-shadow: 0 0 0 1px rgba(252, 54, 57, 0.6);;
+.task.expired {
+  box-shadow: 0 0 0 1px rgba(252, 54, 57, 0.6);
 }
 
 .params {
@@ -26,9 +26,6 @@
   margin-top: 0;
   margin-bottom: 0;
   row-gap: 8px;
-}
-
-.task_editable .params {
   margin-bottom: 8px;
 }
 
@@ -47,18 +44,4 @@
 
 .task:hover .controls {
   visibility: visible;
-}
-
-.task_editable:hover .controls {
-  visibility: hidden;
-}
-
-.confirmControls {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
 }
