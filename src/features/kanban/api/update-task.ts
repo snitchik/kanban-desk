@@ -29,11 +29,33 @@ export const updateTask = async (data: UpdateTask): Promise<Task> => {
 
 export const useUpdateTask = () => {
   const queryClient = useQueryClient();
+  const queryKey = getTasksQueryOptions().queryKey!;
 
   return useMutation({
     mutationFn: updateTask,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: getTasksQueryOptions().queryKey });
+
+    onMutate: async (newTaskData: UpdateTask) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousTasks = queryClient.getQueryData<Task[]>(queryKey);
+
+      queryClient.setQueryData<Task[]>(queryKey, (oldTasks) => {
+        if (!oldTasks) return [];
+        return oldTasks.map((task) =>
+          task.id === newTaskData.id ? { ...task, ...newTaskData } : task
+        );
+      });
+
+      return { previousTasks };
+    },
+
+    onError: (_err, _newTaskData, context) => {
+      if (context?.previousTasks) {
+        queryClient.setQueryData(queryKey, context.previousTasks);
+      }
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey });
     },
   });
 };
