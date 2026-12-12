@@ -1,7 +1,9 @@
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
 dayjs.locale('ru');
+dayjs.extend(customParseFormat);
 
 export type DateInput = Date | number | string;
 export type DateFormatPreset = 'date' | 'dateTime' | 'time' | 'iso' | 'isoDay';
@@ -16,6 +18,10 @@ const FORMAT_MAP: Record<DateFormatPreset, string> = {
 };
 
 export const dateService = {
+  parse(dateString: string, preset: DateFormatPreset = 'date'): number {
+    return dayjs(dateString, FORMAT_MAP[preset], true).valueOf();
+  },
+
   fromUnix(timestamp: number, isMs: boolean = true): number {
     return isMs ? dayjs(timestamp).valueOf() : dayjs.unix(timestamp).valueOf();
   },
@@ -55,4 +61,16 @@ export const dateService = {
   diff(dateA: DateInput, dateB: DateInput, unit: TimeUnit = 'day'): number {
     return dayjs(dateA).diff(dayjs(dateB), unit);
   },
+
+  isSame(dateA: DateInput, dateB: DateInput): boolean {
+    return dayjs(dateA).isSame(dateB);
+  },
+
+  isValid(date: DateInput, preset: DateFormatPreset = 'isoDay'): boolean {
+    if (typeof date === 'string' && preset) {
+      return dayjs(date, FORMAT_MAP[preset], true).isValid();
+    }
+
+    return dayjs(date).isValid();
+  }
 };
