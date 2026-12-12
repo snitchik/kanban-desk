@@ -11,9 +11,23 @@ import bgAvif1280 from '@/assets/img/bg.jpg?as=avif-1280';
 import bgAvif1920 from '@/assets/img/bg.jpg?as=avif-1920';
 import bgAvifFull from '@/assets/img/bg.jpg?as=avif';
 import { useTasks } from '@/features/kanban/api/get-tasks';
+import { useQueryParam } from '@/utils/use-query-param';
+import { TasksFilters } from '@/features/kanban/types/task.types';
+import { dateService } from '@/utils/date';
 
 export function BoardPage() {
-  const {data: tasks} = useTasks();
+  const [searchQuery] = useQueryParam('q');
+
+  const isDateFormat =
+    /^\d{2}\.\d{2}\.\d{4}$/.test(searchQuery || '')
+    && dateService.isValid(searchQuery, 'date');
+
+  const tasksQueryParams: TasksFilters = isDateFormat
+  ? { allDates: dateService.format(dateService.parse(searchQuery.trim()), 'isoDay') }
+  : { text: searchQuery };
+
+
+  const { data: tasks } = useTasks(tasksQueryParams);
 
   return (
     <div className={cl.boardPage}>
