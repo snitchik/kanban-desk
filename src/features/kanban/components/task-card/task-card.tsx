@@ -9,6 +9,7 @@ import { dateService } from '@/utils/date';
 import { useUpdateTask } from '../../api/update-task';
 import { TaskForm } from '../task-form/task-form';
 import { useDraggableTask } from './use-draggable-task';
+import { isExpiredTask } from '../../utils/is-expired-task';
 
 type TaskCardProps = {
   data: Task;
@@ -47,7 +48,7 @@ export function TaskCard({
     );
   }
 
-  const isExpired = dateService.isBefore(data.endDay, Date.now()) && data.type !== 'done';
+  const isExpired = isExpiredTask(data.endDay, data.type);
 
   return (
     <Component
