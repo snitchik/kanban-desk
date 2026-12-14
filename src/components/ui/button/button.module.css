@@ -1,21 +1,25 @@
 .button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  white-space: nowrap;
-  background-color: transparent;
-  border: none;
   cursor: pointer;
   user-select: none;
+
+  display: flex;
   gap: 5px;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  color: rgb(255 255 255 / 60%);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  background-color: transparent;
+  border: none;
 }
 
 .button_variant_flatAccent {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgb(255 255 255 / 80%);
   background-color: transparent;
 }
 
@@ -24,33 +28,34 @@
 }
 
 .button_variant_flatDanger {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(255 255 255 / 60%);
   background-color: transparent;
 }
 
 .button_variant_flatDanger:hover {
-  color: rgba(252, 54, 57, 0.9);
+  color: rgb(252 54 57 / 90%);
 }
 
 .button_variant_filledAccent {
-  background-color: rgba(255, 255, 255, 0.08);
   color: #0184cf;
+  background-color: rgb(255 255 255 / 8%);
 }
 
 .button_variant_filledNeutral {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgb(255 255 255 / 70%);
+  background-color: rgb(255 255 255 / 8%);
 }
 
 .button_variant_filledAccent:hover,
 .button_variant_filledNeutral:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 20%);
 }
 
 
 .button_shape_round {
   border-radius: 8px;
 }
+
 .button_shape_circle {
   border-radius: 30px;
 }
@@ -62,8 +67,8 @@
 }
 
 .button_size_s.button_notVisible {
-  padding-left: 4px;
   padding-right: 4px;
+  padding-left: 4px;
 }
 
 .button_size_s > svg {
@@ -83,6 +88,6 @@
 }
 
 .button_size_m.button_notVisible {
-  padding-left: 8px;
   padding-right: 8px;
+  padding-left: 8px;
 }

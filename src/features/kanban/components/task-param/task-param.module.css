@@ -4,18 +4,18 @@
 }
 
 .paramTitle {
-  color: rgba(255, 255, 255, 0.6);
   margin-top: 0;
   margin-bottom: 0;
+  color: rgb(255 255 255 / 60%);
 }
 
 .paramValue {
-  color: rgba(255, 255, 255, 0.87);
-  font-weight: 700;
   margin-top: 0;
   margin-bottom: 0;
+  font-weight: 700;
+  color: rgb(255 255 255 / 87%);
 }
 
 .paramValue_danger {
-  color: rgba(252, 54, 57, 0.6);
+  color: rgb(252 54 57 / 60%);
 }

@@ -1,6 +1,6 @@
 .addTask {
+  cursor: pointer;
+  color: rgb(255 255 255 / 60%);
   background-color: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
-  cursor: pointer;
 }
