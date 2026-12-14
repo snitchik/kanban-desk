@@ -1,0 +1,16 @@
+{
+  "extends": ["stylelint-config-standard", "stylelint-config-clean-order"],
+  "overrides": [
+    {
+      "files": ["**/*.module.css"],
+      "rules": {
+        "selector-class-pattern": [
+          "^[a-z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$",
+          {
+            "message": "В CSS Modules ожидается camelCase или camelCase_modifier"
+          }
+        ]
+      }
+    }
+  ]
+}
