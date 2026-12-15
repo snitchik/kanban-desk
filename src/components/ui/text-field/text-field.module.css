@@ -1,6 +1,6 @@
 .textField {
   display: block;
-  color: rgb(255 255 255 / 60%);
+  color: var(--color-text-muted);
 }
 
 .textField_layout_inside {
@@ -53,7 +53,7 @@
 
   width: 100%;
 
-  color: rgb(255 255 255 / 87%);
+  color: var(--color-text-primary);
 
   border: none;
   outline: none;
@@ -65,24 +65,24 @@
 }
 
 .input_variant_filled {
-  background-color: rgb(255 255 255 / 7%);
-  border: 1px solid rgb(255 255 255 / 30%);
+  background-color: var(--color-surface-input);
+  border: 1px solid var(--color-border);
 }
 
 .input_variant_outlined {
   background-color: transparent;
-  border: 1px solid rgb(255 255 255 / 50%);
+  border: 1px solid var(--color-border-outlined);
 }
 
 .input_variant_filled:hover,
 .input_variant_filled:focus,
 .input_variant_outlined:hover,
 .input_variant_outlined:focus {
-  border-color: #0184cf;
+  border-color: var(--color-accent);
 }
 
 .input_variant_filled:focus {
-  box-shadow: 0 0 0 4px rgb(1 132 207 / 50%);
+  box-shadow: 0 0 0 4px var(--color-accent-alpha);
 }
 
 .input_size_m {
@@ -96,11 +96,11 @@
 }
 
 .input_shape_circle {
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
 }
 
 .input_shape_round {
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .input_leftIcon {
@@ -112,13 +112,13 @@
 
   font-size: 14px;
   line-height: 12px;
-  color: rgb(255 255 255 / 60%);
+  color: var(--color-text-muted);
 
   visibility: hidden;
 }
 
 .input:focus::placeholder {
-  color: rgb(255 255 255 / 30%);
+  color: var(--color-border);
   visibility: visible;
 }
 

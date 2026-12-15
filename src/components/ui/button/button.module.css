@@ -9,7 +9,7 @@
 
   box-sizing: border-box;
 
-  color: rgb(255 255 255 / 60%);
+  color: var(--color-text-muted);
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
@@ -19,45 +19,45 @@
 }
 
 .button_variant_flatAccent {
-  color: rgb(255 255 255 / 80%);
+  color: var(--color-text-secondary);
   background-color: transparent;
 }
 
 .button_variant_flatAccent:hover {
-  color: #0184cf;
+  color: var(--color-accent);
 }
 
 .button_variant_flatDanger {
-  color: rgb(255 255 255 / 60%);
+  color: var(--color-text-muted);
   background-color: transparent;
 }
 
 .button_variant_flatDanger:hover {
-  color: rgb(252 54 57 / 90%);
+  color: var(--color-text-danger-hover);
 }
 
 .button_variant_filledAccent {
-  color: #0184cf;
-  background-color: rgb(255 255 255 / 8%);
+  color: var(--color-accent);
+  background-color: var(--color-surface-button);
 }
 
 .button_variant_filledNeutral {
-  color: rgb(255 255 255 / 70%);
-  background-color: rgb(255 255 255 / 8%);
+  color: var(--color-text-neutral);
+  background-color: var(--color-surface-button);
 }
 
 .button_variant_filledAccent:hover,
 .button_variant_filledNeutral:hover {
-  background-color: rgb(255 255 255 / 20%);
+  background-color: var(--color-surface-hover);
 }
 
 
 .button_shape_round {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .button_shape_circle {
-  border-radius: 30px;
+  border-radius: var(--radius-pill);
 }
 
 .button_size_s {
