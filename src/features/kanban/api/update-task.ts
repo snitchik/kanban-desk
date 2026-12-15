@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { type UseMutationResult, type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { storage } from '@/libs/storage';
-import { Task, TaskDTO, UpdateTask } from '../types/task.types';
+import { type Task, type TaskDTO, type UpdateTask } from '../types/task.types';
 import { getTasksQueryOptions } from './get-tasks';
 import { delay } from './storage-helpers';
 import { mapToTask, mapToUpdateTaskDTO } from './task.mappers';
@@ -9,7 +9,7 @@ export const updateTask = async (data: UpdateTask): Promise<Task> => {
   await delay();
   const tasks = storage.getJson<TaskDTO[]>('tasks', null);
 
-  if (!tasks || tasks.length === 0) {
+  if (tasks === null || tasks.length === 0) {
     throw new Error('Не удалось обновить задачу: список задач пуст');
   }
 
@@ -27,9 +27,9 @@ export const updateTask = async (data: UpdateTask): Promise<Task> => {
   return mapToTask(updatedTask);
 };
 
-export const useUpdateTask = () => {
+export const useUpdateTask = (): UseMutationResult<Task, unknown, UpdateTask, { previousTasks: Task[] | undefined }> => {
   const queryClient = useQueryClient();
-  const queryKey = getTasksQueryOptions().queryKey!;
+  const queryKey = getTasksQueryOptions().queryKey as QueryKey;
 
   return useMutation({
     mutationFn: updateTask,
@@ -39,7 +39,7 @@ export const useUpdateTask = () => {
       const previousTasks = queryClient.getQueryData<Task[]>(queryKey);
 
       queryClient.setQueryData<Task[]>(queryKey, (oldTasks) => {
-        if (!oldTasks) return [];
+        if (oldTasks === undefined) return [];
         return oldTasks.map((task) =>
           task.id === newTaskData.id ? { ...task, ...newTaskData } : task
         );
@@ -49,13 +49,13 @@ export const useUpdateTask = () => {
     },
 
     onError: (_err, _newTaskData, context) => {
-      if (context?.previousTasks) {
+      if (context?.previousTasks !== undefined) {
         queryClient.setQueryData(queryKey, context.previousTasks);
       }
     },
 
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey });
-    },
+      void queryClient.invalidateQueries({ queryKey });
+    }
   });
 };

@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
 import cl from './button.module.css';
 import clsx from 'clsx';
 
@@ -14,22 +14,22 @@ type Shape = 'round' | 'circle';
 
 type ButtonProps<T extends ElementType> = {
   /** Содержимое кнопки (текст или компоненты) */
-  children: React.ReactNode;
+  children: React.ReactNode
   /** Размер кнопки */
-  size?: Size;
+  size?: Size
   /** Вариант оформления кнопки */
-  variant?: Variant;
+  variant?: Variant
   /** Форма кнопки */
-  shape?: Shape;
+  shape?: Shape
   /** Принимает тег на основе которого будет строиться кнопка (a, button, Link и тд.) */
-  as?: T;
+  as?: T
   /** Показывать ли текст переданный в children */
-  textVisible?: boolean;
+  textVisible?: boolean
   /** Иконка в начале кнопки */
-  startIcon?: ReactNode;
+  startIcon?: ReactNode
 } & ComponentPropsWithoutRef<T>;
 
-export function Button<T extends ElementType = 'button'>({
+export function Button<T extends ElementType = 'button'> ({
   children,
   size = 's',
   variant = 'flatAccent',
@@ -42,8 +42,7 @@ export function Button<T extends ElementType = 'button'>({
   type,
   ...props
 }: ButtonProps<T>) {
-
-  const Component = as || 'button';
+  const Component = as ?? 'button';
 
   const rootClasses = clsx(
     cl.button,
@@ -54,9 +53,9 @@ export function Button<T extends ElementType = 'button'>({
     { [cl.button_notVisible]: !textVisible }
   );
 
-    const contentClasses = clsx(!textVisible ? 'visually-hidden' : '');
+  const contentClasses = clsx(!textVisible ? 'visually-hidden' : '');
 
-    return (
+  return (
       <Component
         className={rootClasses}
         {...(Component === 'button' ? { type } : {})}
@@ -65,5 +64,5 @@ export function Button<T extends ElementType = 'button'>({
         {startIcon}
         <span className={contentClasses}>{children}</span>
       </Component>
-    );
+  );
 }

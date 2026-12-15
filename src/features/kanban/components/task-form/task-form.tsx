@@ -1,39 +1,39 @@
 import cl from './task-form.module.css';
-import { dateService } from "@/utils/date";
-import { DraftTask, Task } from "../../types/task.types";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { TextField } from "@/components/ui/text-field";
-import { Button } from "@/components/ui/button";
+import { dateService } from '@/utils/date';
+import { type DraftTask, type Task } from '../../types/task.types';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import { TextField } from '@/components/ui/text-field';
+import { Button } from '@/components/ui/button';
 import CheckIcon from '@icons/check.svg?react';
 import CrossIcon from '@icons/cross.svg?react';
 
-export type TaskFormValues = {
-  startDay: string;
-  endDay: string;
-  text: string;
-};
+export interface TaskFormValues {
+  startDay: string
+  endDay: string
+  text: string
+}
 
-type TaskFormProps = {
-  data: Task | DraftTask;
-  isLoading: boolean;
-  onCancel: () => void;
-  onSubmit: (values: TaskFormValues) => void;
-  className?: string;
-};
+interface TaskFormProps {
+  data: Task | DraftTask
+  isLoading: boolean
+  onCancel: () => void
+  onSubmit: (values: TaskFormValues) => void
+  className?: string
+}
 
-export function TaskForm({
+export function TaskForm ({
   data,
   isLoading,
   className = '',
   onCancel,
-  onSubmit,
+  onSubmit
 }: TaskFormProps) {
   const { register, handleSubmit } = useForm<TaskFormValues>({
     defaultValues: {
       startDay: dateService.format(data.startDay, 'isoDay'),
       endDay: dateService.format(data.endDay, 'isoDay'),
-      text: data.text,
-    },
+      text: data.text
+    }
   });
 
   const submit: SubmitHandler<TaskFormValues> = (values) => {
@@ -42,7 +42,9 @@ export function TaskForm({
 
   return (
     <li className={`${cl.task} ${className}`}>
-      <form onSubmit={handleSubmit(submit)}>
+      <form onSubmit={(e) => {
+        handleSubmit(submit)(e).catch(() => {});
+      }}>
         <ul className={cl.params}>
           <li>
             <TextField

@@ -1,20 +1,20 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from 'react';
 
-export function debounce<T extends (...args: any[]) => any>(
+export function debounce<T extends (...args: any[]) => any> (
   fn: T,
   delay: number = 500
-) {
+): ((...args: Parameters<T>) => void) & { cancel: () => void } {
   let timerId: ReturnType<typeof setTimeout> | null = null;
 
-  const debounced = (...args: Parameters<T>) => {
-    if (timerId) clearTimeout(timerId);
+  const debounced = (...args: Parameters<T>): void => {
+    if (timerId !== null) clearTimeout(timerId);
     timerId = setTimeout(() => {
       fn(...args);
     }, delay);
   };
 
   debounced.cancel = () => {
-    if (timerId) {
+    if (timerId !== null) {
       clearTimeout(timerId);
       timerId = null;
     }
@@ -23,10 +23,10 @@ export function debounce<T extends (...args: any[]) => any>(
   return debounced;
 }
 
-export function useDebounceCallback<T extends (...args: any[]) => any>(
+export function useDebounceCallback<T extends (...args: any[]) => any> (
   callback: T,
   timeout: number = 500
-) {
+): ((...args: Parameters<T>) => void) & { cancel: () => void } {
   const callbackRef = useRef(callback);
 
   useEffect(() => {

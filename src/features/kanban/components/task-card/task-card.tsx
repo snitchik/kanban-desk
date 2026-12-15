@@ -1,7 +1,7 @@
 import cl from './task-card.module.css';
 import { useState } from 'react';
 import clsx from 'clsx';
-import { Task } from '../../types/task.types';
+import { type Task } from '../../types/task.types';
 import { TaskParam } from '../task-param/task-param';
 import { DeleteTask } from '../delete-task/delete-task';
 import { EnableTaskEditing } from '../enable-task-editing/enable-task-editing';
@@ -11,35 +11,35 @@ import { TaskForm } from '../task-form/task-form';
 import { useDraggableTask } from './use-draggable-task';
 import { isExpiredTask } from '../../utils/is-expired-task';
 
-type TaskCardProps = {
-  data: Task;
-  isOverlay?: boolean;
-  className?: string;
-};
+interface TaskCardProps {
+  data: Task
+  isOverlay?: boolean
+  className?: string
+}
 
-export function TaskCard({
+export function TaskCard ({
   data,
   isOverlay = false,
-  className,
+  className
 }: TaskCardProps) {
   const Component = isOverlay ? 'div' : 'li';
   const [isEdit, setIsEdit] = useState(false);
   const { mutate: updateTask, isLoading } = useUpdateTask();
 
   const { attributes, listeners, setNodeRef, isDragging } = useDraggableTask({
-    data: data,
+    data,
     isEdit,
-    isOverlay,
+    isOverlay
   });
 
-  const dndProps = isOverlay ? {} : {ref: setNodeRef, ...attributes, ...listeners};
+  const dndProps = isOverlay ? {} : { ref: setNodeRef, ...attributes, ...listeners };
 
   if (isEdit) {
     return (
       <TaskForm
         data={data}
         isLoading={isLoading}
-        onCancel={() => setIsEdit(false)}
+        onCancel={() => { setIsEdit(false); }}
         onSubmit={(values) => {
           updateTask({ id: data.id, ...values });
           setIsEdit(false);
@@ -55,11 +55,11 @@ export function TaskCard({
       {...dndProps}
       className={clsx(cl.task, className, {
         [cl.expired]: isExpired,
-        [cl.overlay]: isDragging && !isOverlay,
+        [cl.overlay]: isDragging && !isOverlay
       })}
     >
       <ul className={cl.controls}>
-        <li><EnableTaskEditing onClick={() => setIsEdit(true)} /></li>
+        <li><EnableTaskEditing onClick={() => { setIsEdit(true); }} /></li>
         <li><DeleteTask id={data.id} /></li>
       </ul>
 

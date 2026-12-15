@@ -28,4 +28,3 @@ declare module '*?as=webp-1280' { const src: string; export default src; }
 declare module '*?as=webp-1920' { const src: string; export default src; }
 declare module '*?as=avif-1280' { const src: string; export default src; }
 declare module '*?as=avif-1920' { const src: string; export default src; }
-

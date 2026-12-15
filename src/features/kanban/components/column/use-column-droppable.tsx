@@ -1,14 +1,14 @@
 import { useDroppable } from '@dnd-kit/core';
 import clsx from 'clsx';
- import cl from './column.module.css';
+import cl from './column.module.css';
 
-type UseColumnDroppableParams = {
-  id: string;
-}
+interface UseColumnDroppableParams {
+  id: string
+};
 
-export function useColumnDroppable({ id }: UseColumnDroppableParams) {
+export function useColumnDroppable ({ id }: UseColumnDroppableParams) {
   const { isOver, setNodeRef } = useDroppable({ id });
-  const rootClasses = clsx({[cl.droppable]: isOver});
+  const rootClasses = clsx({ [cl.droppable]: isOver });
 
-  return {isOver, setNodeRef, rootClasses};
+  return { isOver, setNodeRef, rootClasses };
 }

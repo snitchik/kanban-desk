@@ -1,18 +1,18 @@
 import TrashIcon from '@icons/trash.svg?react';
 import { Button } from '@/components/ui/button';
-import { TaskId } from '../../types/task.types';
+import { type TaskId } from '../../types/task.types';
 import { useDeleteTask } from '../../api/delete-task';
 
-type DeleteTaskProps = {
-  id: TaskId;
-}
+interface DeleteTaskProps {
+  id: TaskId
+};
 
-export function DeleteTask({ id }: DeleteTaskProps) {
+export function DeleteTask ({ id }: DeleteTaskProps) {
   const { mutate: deleteTask, isLoading } = useDeleteTask();
 
   const handleDelete = () => {
     deleteTask(id);
-  }
+  };
 
   return (
     <Button

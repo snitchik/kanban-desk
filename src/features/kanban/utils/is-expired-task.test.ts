@@ -3,8 +3,8 @@ import { isExpiredTask } from './is-expired-task';
 
 jest.mock('@/utils/date', () => ({
   dateService: {
-    isBefore: jest.fn(),
-  },
+    isBefore: jest.fn()
+  }
 }));
 
 const isBeforeMock = jest.mocked(dateService.isBefore);

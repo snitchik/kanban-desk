@@ -1,5 +1,5 @@
 import cl from './column.module.css';
-import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
+import { type ComponentPropsWithoutRef, type ReactNode, useState } from 'react';
 import clsx from 'clsx';
 import { Button } from '@/components/ui/button';
 import { useColumnDroppable } from './use-column-droppable';
@@ -9,17 +9,17 @@ const draftTask = {
   type: 'todo',
   text: '',
   startDay: '',
-  endDay: '',
-}
+  endDay: ''
+};
 
 export type ColumnProps = {
-  id: string;
-  title: ReactNode;
-  titleIcon?: ReactNode;
-  canAddTask?: boolean;
+  id: string
+  title: ReactNode
+  titleIcon?: ReactNode
+  canAddTask?: boolean
 } & ComponentPropsWithoutRef<'li'>;
 
-export function Column({
+export function Column ({
   id,
   title,
   titleIcon,
@@ -41,7 +41,7 @@ export function Column({
         {canAddTask && (
           <Button
             className={cl.addTask}
-            onClick={() => setIsDraftVisible(true)}
+            onClick={() => { setIsDraftVisible(true); }}
             disabled={isDraftVisible}
             >+ Добавить
           </Button>
@@ -53,7 +53,7 @@ export function Column({
           <DraftTaskCard
             className={cl.tasksItem}
             data={draftTask}
-            onConfirm={() => setIsDraftVisible(false)}
+            onConfirm={() => { setIsDraftVisible(false); }}
           />
         )}
         {children}

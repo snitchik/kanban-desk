@@ -1,11 +1,11 @@
-import { dateService } from "@/utils/date";
-import { Task, TaskDTO, UpdateTask, UpdateTaskDTO } from "../types/task.types";
+import { dateService } from '@/utils/date';
+import { type Task, type TaskDTO, type UpdateTask, type UpdateTaskDTO } from '../types/task.types';
 
 export const mapToTask = (data: TaskDTO): Task => {
   return {
     ...data,
     startDay: dateService.format(data.startDay, 'isoDay'),
-    endDay: dateService.format(data.endDay, 'isoDay'),
+    endDay: dateService.format(data.endDay, 'isoDay')
   };
 };
 

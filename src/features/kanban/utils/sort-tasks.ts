@@ -1,13 +1,13 @@
-import { GroupedTasks, SortableField, Task } from "../types/task.types";
+import { type GroupedTasks, type SortableField, type Task } from '../types/task.types';
 
 type SortDirection = 'asc' | 'desc';
 
-export type SortOptions = {
-  field: SortableField;
-  direction?: SortDirection;
-}
+export interface SortOptions {
+  field: SortableField
+  direction?: SortDirection
+};
 
-function sortTasksByField(
+function sortTasksByField (
   array: Task[],
   { field, direction }: SortOptions
 ): Task[] {
@@ -34,8 +34,8 @@ export const sortGroupedTasksByField = (
   const sorted: GroupedTasks = {};
 
   for (const groupName of Object.keys(groupedTasks)) {
-    sorted[groupName] = sortTasksByField(groupedTasks[groupName], sortOptions)
+    sorted[groupName] = sortTasksByField(groupedTasks[groupName], sortOptions);
   }
 
   return sorted;
-}
+};

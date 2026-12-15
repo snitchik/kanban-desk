@@ -10,21 +10,21 @@ type Variant = 'filled' | 'outlined';
 
 type TextFieldProps = {
   /** Текст метки поля ввода */
-  label: string;
+  label: string
   /** Расположение метки */
-  labelPosition?: LabelPosition;
+  labelPosition?: LabelPosition
   /** Тип поля ввода */
-  type?: InputType;
+  type?: InputType
   /** Размер поля */
-  size?: Size;
+  size?: Size
   /** Форма поля */
-  shape?: Shape;
+  shape?: Shape
   /** Визуальный вариант */
-  variant?: Variant;
+  variant?: Variant
   /** Иконка слева внутри поля */
-  leftIcon?: ReactNode;
+  leftIcon?: ReactNode
   /** Атрибут size из HTML */
-  htmlSize?: number;
+  htmlSize?: number
 } & Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'size'>;
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(({
@@ -50,7 +50,7 @@ ref
       className={clsx(
         cl.textField,
         cl[`textField_layout_${labelPosition}`],
-        className,
+        className
       )}
     >
       {hasLeftIcon && <span className={cl.leftIcon}>{leftIcon}</span>}
@@ -67,7 +67,7 @@ ref
           cl[`input_size_${size}`],
           cl[`input_shape_${shape}`],
           cl[`input_variant_${variant}`],
-          leftIcon && cl.input_leftIcon,
+          { [cl.input_leftIcon]: leftIcon }
         )}
       />
 
@@ -82,3 +82,4 @@ ref
   );
 });
 
+TextField.displayName = 'TextField';

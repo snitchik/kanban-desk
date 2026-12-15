@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
 import EditIcon from '@icons/edit.svg?react';
 
-type EditTaskProps = {
-  onClick: () => void;
-}
+interface EditTaskProps {
+  onClick: () => void
+};
 
-export function EnableTaskEditing({ onClick }: EditTaskProps) {
+export function EnableTaskEditing ({ onClick }: EditTaskProps) {
   return (
     <Button
       startIcon={<EditIcon />}
