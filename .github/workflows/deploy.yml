@@ -1,6 +1,8 @@
 name: Deploy to GitHub-Pages
 
 on:
+  push:
+    branches: [test-ci]
   workflow_run:
     workflows: ["CI Checks"]
     branches: [main, test-ci]
