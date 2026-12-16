@@ -1,31 +1,58 @@
-# Kanban Board
+# Kanban Desk [Тестовое задание]
 
-### Основная информация
-- [Ссылка на деплой](https://snitchik.github.io/kanban-board)
-- У вас должен быть установлен `Node.js v14.19.1*`
-- Вся разработка ведётся в директории `src`
-- Код сборки попадает в директорию `build`
+Канбан-доска с перетаскиванием задач между колонками, поиском и формой создания/редактирования задач.
 
-### Основные команды для работы
-#### Установка
+## Деплой
+
+[https://snitchik.github.io/kanban-board](https://snitchik.github.io/kanban-board)
+
+## Архитектура и структура
+
+По мотивам `alan2207/bulletproof-react`:
+
+- `app/` — точка входа и глобальные стили
+- `pages/` — страницы приложения
+- `features/` — фичи по доменам (kanban: API, компоненты, типы, утилиты)
+- `components/ui/` — переиспользуемый UI-кит (кнопка, инпут)
+- `libs/` — helpers (storage, иконки)
+- `utils/` — чистые утилиты (даты, дебаунс, query-параметры)
+
+Сборка попадает в `dist/`, исходники — в `src/`.
+
+## Технологии
+
+React 18 + TypeScript, Webpack, `@dnd-kit/core`, `@tanstack/react-query`, `react-hook-form`, Jest.
+
+Node.js **v18.18.0**
+
+## Команды
+
+Установить зависимости:
 ```
-git clone git@github.com:snitchik/kanban-board
 npm i
 ```
-#### Сборка проекта
+
+Запустить dev-сервер:
+```
+npm start
+```
+
+Собрать для продакшена:
 ```
 npm run build
 ```
-#### Запуск локального сервера
-> ❗ Перед запуском обязательно выполните сборку
-```
-npm run start
-```
-#### Запуск тестирования
+
+Запустить тесты:
 ```
 npm run test
 ```
-#### Создание webp изображений в директории source
+
+Проверить линтер (ESLint + Stylelint):
 ```
-npm run webp
+npm run lint
+```
+
+Автофикс линтера:
+```
+npm run lint:fix
 ```
