@@ -4,7 +4,7 @@
 
 ## Деплой
 
-[https://snitchik.github.io/kanban-board](https://snitchik.github.io/kanban-board)
+[https://snitchik.github.io/kanban-board](https://snitchik.github.io/kanban-desk)
 
 ## Архитектура и структура
 
