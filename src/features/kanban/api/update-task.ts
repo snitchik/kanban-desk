@@ -1,7 +1,7 @@
-import { type UseMutationResult, type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { type UseMutationResult, useMutation, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { storage } from '@/libs/storage';
 import { type Task, type TaskDTO, type UpdateTask } from '../types/task.types';
-import { getTasksQueryOptions, tasksKeys } from './get-tasks';
+import { tasksKeys } from './get-tasks';
 import { delay } from './storage-helpers';
 import { mapToTask, mapToUpdateTaskDTO } from './task.mappers';
 
@@ -27,31 +27,37 @@ export const updateTask = async (data: UpdateTask): Promise<Task> => {
   return mapToTask(updatedTask);
 };
 
-export const useUpdateTask = (): UseMutationResult<Task, unknown, UpdateTask, { previousTasks: Task[] | undefined }> => {
+interface UpdateTaskContext {
+  previousLists: Array<[QueryKey, Task[] | undefined]>
+};
+
+export const useUpdateTask = (): UseMutationResult<Task, unknown, UpdateTask, UpdateTaskContext> => {
   const queryClient = useQueryClient();
-  const queryKey = getTasksQueryOptions().queryKey as QueryKey;
 
   return useMutation({
     mutationFn: updateTask,
-
     onMutate: async (newTaskData: UpdateTask) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previousTasks = queryClient.getQueryData<Task[]>(queryKey);
+      await queryClient.cancelQueries({ queryKey: tasksKeys.all });
+      const previousLists = queryClient.getQueriesData<Task[]>({ queryKey: tasksKeys.all });
 
-      queryClient.setQueryData<Task[]>(queryKey, (oldTasks) => {
-        if (oldTasks === undefined) return [];
-        return oldTasks.map((task) =>
-          task.id === newTaskData.id ? { ...task, ...newTaskData } : task
-        );
-      });
+      queryClient.setQueriesData<Task[]>(
+        { queryKey: tasksKeys.all },
+        (oldTasks) => {
+          if (!Array.isArray(oldTasks)) return oldTasks;
 
-      return { previousTasks };
+          return oldTasks.map((task) =>
+            task.id === newTaskData.id ? { ...task, ...newTaskData } : task
+          );
+        }
+      );
+
+      return { previousLists };
     },
 
     onError: (_err, _newTaskData, context) => {
-      if (context?.previousTasks !== undefined) {
-        queryClient.setQueryData(queryKey, context.previousTasks);
-      }
+      context?.previousLists.forEach(([queryKey, previousTasks]) => {
+        queryClient.setQueryData(queryKey, previousTasks);
+      });
     },
 
     onSettled: () => {
