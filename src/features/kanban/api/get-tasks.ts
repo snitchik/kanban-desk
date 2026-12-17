@@ -12,11 +12,9 @@ const mapToTask = (data: TaskDTO): Task => {
   };
 };
 
-export const TASKS_QUERY_KEY = ['tasks'];
-
 export const tasksKeys = {
   all: ['tasks'] as const,
-  list: (filters?: TasksFilters) => [tasksKeys.all, 'list', filters] as const
+  list: (filters?: TasksFilters) => [...tasksKeys.all, 'list', filters] as const
 };
 
 export const getTasks = async (filters?: TasksFilters): Promise<Task[]> => {

@@ -1,7 +1,7 @@
 import { type UseMutationResult, type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { storage } from '@/libs/storage';
 import { type Task, type TaskDTO, type UpdateTask } from '../types/task.types';
-import { getTasksQueryOptions } from './get-tasks';
+import { getTasksQueryOptions, tasksKeys } from './get-tasks';
 import { delay } from './storage-helpers';
 import { mapToTask, mapToUpdateTaskDTO } from './task.mappers';
 
@@ -55,7 +55,7 @@ export const useUpdateTask = (): UseMutationResult<Task, unknown, UpdateTask, { 
     },
 
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey });
+      void queryClient.invalidateQueries({ queryKey: tasksKeys.all });
     }
   });
 };

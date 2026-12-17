@@ -1,7 +1,7 @@
 import { type UseMutationResult, useMutation, useQueryClient } from '@tanstack/react-query';
 import { storage } from '@/libs/storage';
 import { type Task, type TaskId } from '../types/task.types';
-import { getTasksQueryOptions } from './get-tasks';
+import { tasksKeys } from './get-tasks';
 import { delay } from './storage-helpers';
 
 export const deleteTask = async (id: TaskId): Promise<void> => {
@@ -28,7 +28,7 @@ export const useDeleteTask = (): UseMutationResult<void, unknown, string, unknow
   return useMutation({
     mutationFn: deleteTask,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: getTasksQueryOptions().queryKey });
+      void queryClient.invalidateQueries({ queryKey: tasksKeys.all });
     }
   });
 };

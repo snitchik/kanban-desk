@@ -1,6 +1,6 @@
 import { type UseMutationResult, useMutation, useQueryClient } from '@tanstack/react-query';
 import { type DraftTask, type CreateTask, type Task } from '../types/task.types';
-import { getTasks, getTasksQueryOptions } from './get-tasks';
+import { getTasks, tasksKeys } from './get-tasks';
 import { delay } from './storage-helpers';
 import { storage } from '@/libs/storage';
 
@@ -19,7 +19,7 @@ export const useCreateTask = (): UseMutationResult<Task, Error, DraftTask> => {
   return useMutation({
     mutationFn: createTask,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: getTasksQueryOptions().queryKey });
+      void queryClient.invalidateQueries({ queryKey: tasksKeys.all });
     }
   });
 };
